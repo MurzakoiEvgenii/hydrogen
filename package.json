@@ -1,0 +1,23 @@
+{
+  "name": "shopify-storefront-graphql-learning",
+  "version": "1.0.0",
+  "description": "Обучение Shopify Storefront GraphQL API",
+  "main": "src/fetch-products.js",
+  "scripts": {
+    "setup": "node scripts/setup-env.js",
+    "fetch:products": "node src/fetch-products.js",
+    "dev": "node src/server.js",
+    "theme:push": "shopify theme push --store fullaccessstore.myshopify.com --theme 144279208170 --path theme --allow-live",
+    "hydrogen:dev": "npm run dev --prefix hydrogen",
+    "hydrogen:codegen": "npm run codegen --prefix hydrogen"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@shopify/storefront-api-client": "^1.0.10",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,174 @@
+{{ 'storefront-products.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'storefront-products.js' | asset_url }}" type="module"></script>
+
+<section
+  class="storefront-products color-{{ section.settings.color_scheme }} gradient"
+  data-storefront-products
+  style="
+    --storefront-products-columns: {{ section.settings.columns }};
+    --storefront-products-columns-tablet: {{ section.settings.columns_tablet }};
+    --storefront-products-columns-mobile: {{ section.settings.columns_mobile }};
+    --storefront-products-gap: {{ section.settings.grid_gap }}px;
+    --storefront-products-radius: {{ section.settings.card_radius }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  <script type="application/json" data-storefront-products-config>
+    {
+      "apiVersion": {{ section.settings.api_version | json }},
+      "storefrontAccessToken": {{ section.settings.storefront_access_token | json }},
+      "productsPerPage": {{ section.settings.products_per_page }},
+      "loadingLabel": {{ 'sections.storefront_products.loading' | t | json }},
+      "loadMoreLabel": {{ 'sections.storefront_products.load_more' | t | json }},
+      "emptyLabel": {{ 'sections.storefront_products.empty' | t | json }},
+      "noImageLabel": {{ 'sections.storefront_products.no_image' | t | json }},
+      "moreAvailableLabel": {{ 'sections.storefront_products.more_available' | t | json }},
+      "allLoadedLabel": {{ 'sections.storefront_products.all_loaded' | t | json }}
+    }
+  </script>
+
+  <div class="storefront-products__inner">
+    <div class="storefront-products__header">
+      <div class="storefront-products__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="storefront-products__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <p class="storefront-products__meta" data-storefront-products-meta hidden></p>
+      </div>
+
+      <div class="storefront-products__toolbar">
+        <button
+          type="button"
+          class="storefront-products__refresh"
+          data-storefront-products-refresh
+        >
+          {{ 'sections.storefront_products.refresh' | t }}
+        </button>
+      </div>
+    </div>
+
+    <p class="storefront-products__status" data-storefront-products-status role="status">
+      {{ 'sections.storefront_products.loading' | t }}
+    </p>
+    <ul class="storefront-products__grid" data-storefront-products-grid hidden></ul>
+
+    <div class="storefront-products__footer">
+      <button
+        type="button"
+        class="storefront-products__load-more"
+        data-storefront-products-load-more
+        hidden
+      >
+        {{ 'sections.storefront_products.load_more' | t }}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Storefront API products",
+  "tag": "section",
+  "class": "section-storefront-products",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "All products (Storefront API)"
+    },
+    {
+      "type": "header",
+      "content": "Storefront API"
+    },
+    {
+      "type": "text",
+      "id": "storefront_access_token",
+      "label": "Storefront access token",
+      "info": "Public token from Headless channel. Leave empty to try tokenless mode."
+    },
+    {
+      "type": "text",
+      "id": "api_version",
+      "label": "API version",
+      "default": "2026-04"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 5,
+      "info": "Initial load and each Load more request use cursor pagination with this page size."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Storefront API products"
+    }
+  ]
+}
+{% endschema %}

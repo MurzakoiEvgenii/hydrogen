@@ -1,0 +1,169 @@
+{{ 'storefront-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'storefront-collection.js' | asset_url }}" type="module"></script>
+
+<section
+  class="storefront-collection color-{{ section.settings.color_scheme }} gradient"
+  data-storefront-collection
+  style="
+    --storefront-collection-columns: {{ section.settings.columns }};
+    --storefront-collection-columns-tablet: {{ section.settings.columns_tablet }};
+    --storefront-collection-columns-mobile: {{ section.settings.columns_mobile }};
+    --storefront-collection-gap: {{ section.settings.grid_gap }}px;
+    --storefront-collection-radius: {{ section.settings.card_radius }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  <script type="application/json" data-storefront-collection-config>
+    {
+      "apiVersion": {{ section.settings.api_version | json }},
+      "storefrontAccessToken": {{ section.settings.storefront_access_token | json }},
+      "collectionHandle": {{ section.settings.collection_handle | json }},
+      "productsPerPage": {{ section.settings.products_per_page }},
+      "collectionLabel": {{ 'sections.storefront_collection.collection_label' | t | json }},
+      "loadingLabel": {{ 'sections.storefront_collection.loading' | t | json }},
+      "emptyLabel": {{ 'sections.storefront_collection.empty' | t | json }},
+      "notFoundLabel": {{ 'sections.storefront_collection.not_found' | t | json }},
+      "noImageLabel": {{ 'sections.storefront_collection.no_image' | t | json }},
+      "moreAvailableLabel": {{ 'sections.storefront_collection.more_available' | t | json }},
+      "allLoadedLabel": {{ 'sections.storefront_collection.all_loaded' | t | json }}
+    }
+  </script>
+
+  <div class="storefront-collection__inner">
+    <p class="storefront-collection__status" data-storefront-collection-status role="status">
+      {{ 'sections.storefront_collection.loading' | t }}
+    </p>
+
+    <div class="storefront-collection__hero" data-storefront-collection-hero hidden></div>
+
+    <p class="storefront-collection__meta" data-storefront-collection-meta hidden></p>
+
+    <ul class="storefront-collection__grid" data-storefront-collection-grid hidden></ul>
+
+    <div class="storefront-collection__footer">
+      <button
+        type="button"
+        class="storefront-collection__load-more"
+        data-storefront-collection-load-more
+        hidden
+      >
+        {{ 'sections.storefront_collection.load_more' | t }}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Storefront API collection",
+  "tag": "section",
+  "class": "section-storefront-collection",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_handle",
+      "label": "Collection handle",
+      "default": "hydrogen",
+      "info": "Storefront API query: collection(handle: \"...\")"
+    },
+    {
+      "type": "header",
+      "content": "Storefront API"
+    },
+    {
+      "type": "text",
+      "id": "storefront_access_token",
+      "label": "Storefront access token",
+      "info": "Public token from Headless channel."
+    },
+    {
+      "type": "text",
+      "id": "api_version",
+      "label": "API version",
+      "default": "2026-04"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Storefront API collection",
+      "settings": {
+        "collection_handle": "hydrogen"
+      }
+    }
+  ]
+}
+{% endschema %}

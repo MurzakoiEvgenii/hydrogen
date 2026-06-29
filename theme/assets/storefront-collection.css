@@ -1,0 +1,197 @@
+.storefront-collection {
+  --storefront-collection-gap: 1rem;
+  --storefront-collection-radius: 0.75rem;
+}
+
+.storefront-collection__inner {
+  max-width: var(--page-width, 1200px);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.storefront-collection__status {
+  margin: 0;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.7);
+}
+
+.storefront-collection__status--error {
+  color: #b42318;
+}
+
+.storefront-collection__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.storefront-collection__image-wrap {
+  aspect-ratio: 1;
+  border-radius: var(--storefront-collection-radius);
+  overflow: hidden;
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.04);
+}
+
+.storefront-collection__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storefront-collection__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.storefront-collection__eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.storefront-collection__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.storefront-collection__handle {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.65);
+}
+
+.storefront-collection__description {
+  margin: 0;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.8);
+}
+
+.storefront-collection__meta {
+  margin: 0;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.7);
+  font-size: 0.95rem;
+}
+
+.storefront-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--storefront-collection-columns, 4), minmax(0, 1fr));
+  gap: var(--storefront-collection-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.storefront-collection__card {
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.12);
+  border-radius: var(--storefront-collection-radius);
+  overflow: hidden;
+  background: rgb(var(--color-background-rgb, 255 255 255));
+}
+
+.storefront-collection__media {
+  display: block;
+  aspect-ratio: 1;
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.04);
+}
+
+.storefront-collection__product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storefront-collection__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.5);
+  font-size: 0.875rem;
+}
+
+.storefront-collection__body {
+  padding: 1rem;
+}
+
+.storefront-collection__product-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.storefront-collection__product-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.storefront-collection__product-link:hover {
+  text-decoration: underline;
+}
+
+.storefront-collection__price {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.storefront-collection__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.storefront-collection__load-more {
+  appearance: none;
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.2);
+  border-radius: 999px;
+  background: rgb(var(--color-background-rgb, 255 255 255));
+  color: rgb(var(--color-foreground-rgb, 26 26 26));
+  padding: 0.625rem 1.125rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.storefront-collection__load-more:hover:not(:disabled) {
+  border-color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.45);
+}
+
+.storefront-collection__load-more:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.storefront-collection--loading .storefront-collection__grid {
+  opacity: 0.45;
+}
+
+.storefront-collection--loading-more .storefront-collection__load-more {
+  opacity: 0.7;
+}
+
+@media screen and (max-width: 989px) {
+  .storefront-collection__grid {
+    grid-template-columns: repeat(var(--storefront-collection-columns-tablet, 3), minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .storefront-collection__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .storefront-collection__grid {
+    grid-template-columns: repeat(var(--storefront-collection-columns-mobile, 2), minmax(0, 1fr));
+  }
+
+  .storefront-collection__inner {
+    padding: 2rem 1rem;
+  }
+}

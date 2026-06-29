@@ -1,0 +1,26 @@
+# Запрос всех продуктов: название, цена и изображение
+# Документация: https://shopify.dev/docs/api/storefront/2026-04/queries/products
+
+query GetAllProducts($first: Int!, $after: String) {
+  products(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        title
+        featuredImage {
+          url
+          altText
+        }
+        priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "storefront_products": {
+      "loading": "Loading products from Storefront API…",
+      "refresh": "Refresh",
+      "load_more": "Load more",
+      "empty": "No products found for this sort.",
+      "no_image": "No image",
+      "more_available": "more available",
+      "all_loaded": "all loaded"
+    },
+    "storefront_collection": {
+      "collection_label": "Collection",
+      "loading": "Loading collection from Storefront API…",
+      "load_more": "Load more",
+      "empty": "This collection has no products.",
+      "not_found": "Collection with handle \"{{ handle }}\" was not found.",
+      "no_image": "No image",
+      "more_available": "more available",
+      "all_loaded": "all loaded"
+    }
+  }
+}

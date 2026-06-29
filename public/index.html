@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storefront API — продукты</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <p class="header__eyebrow">Shopify Storefront GraphQL API</p>
+        <h1 class="header__title">Продукты витрины</h1>
+        <p class="header__meta" id="meta">Загрузка…</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <p class="status" id="status" role="status">Загружаем продукты…</p>
+      <ul class="grid" id="grid" hidden></ul>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
